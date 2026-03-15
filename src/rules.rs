@@ -38,7 +38,9 @@ static RULE_DEFS: &[RuleDef] = &[
         severity: Severity::Error,
         pattern: r"AKIA[0-9A-Z]{16}",
         message: "AWS Access Key ID detected",
-        help: Some("Remove AWS credentials from source code and use IAM roles or environment variables"),
+        help: Some(
+            "Remove AWS credentials from source code and use IAM roles or environment variables",
+        ),
     },
     RuleDef {
         id: "SECRET002",
@@ -224,7 +226,6 @@ static RULE_DEFS: &[RuleDef] = &[
         message: "Okta API token detected",
         help: Some("Revoke this token in Okta Admin → Security → API → Tokens"),
     },
-
     // ── Exploits ─────────────────────────────────────────────────────────────
     RuleDef {
         id: "EXPLOIT001",
@@ -232,7 +233,9 @@ static RULE_DEFS: &[RuleDef] = &[
         severity: Severity::Error,
         pattern: r"\beval\s*\(",
         message: "eval() call detected — potential code injection",
-        help: Some("eval() executes arbitrary code; avoid it. Use safe alternatives like JSON.parse()"),
+        help: Some(
+            "eval() executes arbitrary code; avoid it. Use safe alternatives like JSON.parse()",
+        ),
     },
     RuleDef {
         id: "EXPLOIT002",
@@ -240,7 +243,9 @@ static RULE_DEFS: &[RuleDef] = &[
         severity: Severity::Error,
         pattern: r"\bpickle\.loads?\s*\(",
         message: "pickle.load/loads() detected — unsafe deserialization",
-        help: Some("pickle can execute arbitrary code when deserializing untrusted data. Use json or msgpack"),
+        help: Some(
+            "pickle can execute arbitrary code when deserializing untrusted data. Use json or msgpack",
+        ),
     },
     RuleDef {
         id: "EXPLOIT003",
@@ -248,7 +253,9 @@ static RULE_DEFS: &[RuleDef] = &[
         severity: Severity::Warning,
         pattern: r"\byaml\.load\s*\(",
         message: "yaml.load() without explicit Loader — potential code execution",
-        help: Some("Use yaml.safe_load() or yaml.load(data, Loader=yaml.SafeLoader) to prevent arbitrary code execution"),
+        help: Some(
+            "Use yaml.safe_load() or yaml.load(data, Loader=yaml.SafeLoader) to prevent arbitrary code execution",
+        ),
     },
     RuleDef {
         id: "EXPLOIT004",
@@ -272,7 +279,9 @@ static RULE_DEFS: &[RuleDef] = &[
         severity: Severity::Error,
         pattern: r"(?i)\b(?:os\.system|subprocess\.(?:call|run|Popen)|shell_exec|passthru|popen)\s*\(",
         message: "Shell command execution — potential command injection",
-        help: Some("Validate and sanitize all input before passing to shell commands; prefer parameterized APIs"),
+        help: Some(
+            "Validate and sanitize all input before passing to shell commands; prefer parameterized APIs",
+        ),
     },
     RuleDef {
         id: "EXPLOIT007",
@@ -280,7 +289,9 @@ static RULE_DEFS: &[RuleDef] = &[
         severity: Severity::Warning,
         pattern: r"(?:\.\.[/\\]){2,}",
         message: "Path traversal sequence detected (../../)",
-        help: Some("Use realpath/canonicalize and verify the resolved path is within an allowed base directory"),
+        help: Some(
+            "Use realpath/canonicalize and verify the resolved path is within an allowed base directory",
+        ),
     },
     RuleDef {
         id: "EXPLOIT008",
@@ -288,7 +299,9 @@ static RULE_DEFS: &[RuleDef] = &[
         severity: Severity::Warning,
         pattern: r#"(?i)(?:SELECT|INSERT|UPDATE|DELETE|DROP|UNION\s+SELECT)\s[^;'"]{0,120}(?:"\s*\+|'\s*\+|\$\{[^}]+\}|%s|%d|\{\d*\}|format\s*\()"#,
         message: "SQL query built with string concatenation or interpolation — potential SQL injection",
-        help: Some("Use parameterized queries / prepared statements instead of building SQL strings"),
+        help: Some(
+            "Use parameterized queries / prepared statements instead of building SQL strings",
+        ),
     },
     RuleDef {
         id: "EXPLOIT009",
@@ -320,7 +333,9 @@ static RULE_DEFS: &[RuleDef] = &[
         severity: Severity::Warning,
         pattern: r#"(?i)(?:render_template_string|Markup\s*\(|jinja2\.Template\s*\()\s*[^"'(]"#,
         message: "Server-side template injection risk — dynamic template content",
-        help: Some("Never render user-supplied content as a template string; use template variables instead"),
+        help: Some(
+            "Never render user-supplied content as a template string; use template variables instead",
+        ),
     },
     RuleDef {
         id: "EXPLOIT013",
@@ -360,7 +375,9 @@ static RULE_DEFS: &[RuleDef] = &[
         severity: Severity::Warning,
         pattern: r"(?i)\b(?:assert\s+|assertTrue\s*\(|assertEquals\s*\().*\b(?:password|passwd|secret|api_key|auth_key|auth_token|private_key|access_token)\b",
         message: "Assertion comparing sensitive value — may leak data in test output",
-        help: Some("Avoid asserting on raw secret values; compare hashes or use opaque comparisons"),
+        help: Some(
+            "Avoid asserting on raw secret values; compare hashes or use opaque comparisons",
+        ),
     },
     RuleDef {
         id: "EXPLOIT018",
@@ -368,7 +385,9 @@ static RULE_DEFS: &[RuleDef] = &[
         severity: Severity::Error,
         pattern: r"(?i)(?:verify\s*=\s*False|rejectUnauthorized\s*:\s*false|InsecureSkipVerify\s*:\s*true|ssl_verify\s*=\s*False|check_hostname\s*=\s*False)",
         message: "TLS/SSL certificate verification disabled",
-        help: Some("Never disable certificate verification in production — it enables MITM attacks"),
+        help: Some(
+            "Never disable certificate verification in production — it enables MITM attacks",
+        ),
     },
     RuleDef {
         id: "EXPLOIT019",
@@ -392,7 +411,9 @@ static RULE_DEFS: &[RuleDef] = &[
         severity: Severity::Error,
         pattern: r#"\.__proto__\s*[=\[]|\[["']\s*__proto__\s*["']\]\s*=|prototype\.constructor\s*="#,
         message: "Prototype pollution — writing to __proto__ or prototype.constructor",
-        help: Some("Prototype pollution can compromise the entire application object graph. Use Object.create(null) for untrusted data"),
+        help: Some(
+            "Prototype pollution can compromise the entire application object graph. Use Object.create(null) for untrusted data",
+        ),
     },
     RuleDef {
         id: "EXPLOIT022",
@@ -400,7 +421,9 @@ static RULE_DEFS: &[RuleDef] = &[
         severity: Severity::Warning,
         pattern: r"(?i)new\s+ObjectInputStream\s*\(",
         message: "Java ObjectInputStream deserialization — potential RCE",
-        help: Some("Deserializing untrusted Java objects can lead to remote code execution. Use a safer format like JSON"),
+        help: Some(
+            "Deserializing untrusted Java objects can lead to remote code execution. Use a safer format like JSON",
+        ),
     },
     RuleDef {
         id: "EXPLOIT023",
@@ -408,7 +431,9 @@ static RULE_DEFS: &[RuleDef] = &[
         severity: Severity::Warning,
         pattern: r"(?i)\b(?:System\.out\.print|console\.log|print\s*\()\s*[^;]*(?:password|token|secret|api_key)",
         message: "Logging of potentially sensitive value",
-        help: Some("Avoid logging credentials or tokens — use log redaction or structured logging with field masking"),
+        help: Some(
+            "Avoid logging credentials or tokens — use log redaction or structured logging with field masking",
+        ),
     },
     RuleDef {
         id: "EXPLOIT024",
@@ -416,9 +441,10 @@ static RULE_DEFS: &[RuleDef] = &[
         severity: Severity::Warning,
         pattern: r"(?i)\$\{.*(?:req|request|params|query|body|input)\b[^}]*\}|%\([^)]*(?:req|request|params|input)[^)]*\)[sd]",
         message: "User input directly interpolated into string — possible injection",
-        help: Some("Escape or validate user input before using it in queries, commands, or file paths"),
+        help: Some(
+            "Escape or validate user input before using it in queries, commands, or file paths",
+        ),
     },
-
     // ── Weak Cryptography ────────────────────────────────────────────────────
     RuleDef {
         id: "CRYPTO001",
@@ -426,7 +452,9 @@ static RULE_DEFS: &[RuleDef] = &[
         severity: Severity::Warning,
         pattern: r#"(?i)\b(?:MD5|md5)\s*\(|hashlib\.md5\s*\(|MessageDigest\.getInstance\s*\(\s*["']MD5["']"#,
         message: "MD5 hash function — cryptographically broken",
-        help: Some("MD5 is vulnerable to collision attacks. Use SHA-256 or SHA-3 for integrity, bcrypt/argon2 for passwords"),
+        help: Some(
+            "MD5 is vulnerable to collision attacks. Use SHA-256 or SHA-3 for integrity, bcrypt/argon2 for passwords",
+        ),
     },
     RuleDef {
         id: "CRYPTO002",
@@ -466,7 +494,9 @@ static RULE_DEFS: &[RuleDef] = &[
         severity: Severity::Warning,
         pattern: r"\bMath\.random\s*\(\s*\)|\brandom\.random\s*\(\s*\)|\brand\s*\(\s*\)",
         message: "Non-cryptographic PRNG — unsuitable for security-sensitive values",
-        help: Some("Use crypto.getRandomValues() (JS), secrets module (Python), or OsRng (Rust) for security purposes"),
+        help: Some(
+            "Use crypto.getRandomValues() (JS), secrets module (Python), or OsRng (Rust) for security purposes",
+        ),
     },
     RuleDef {
         id: "CRYPTO007",
@@ -508,7 +538,6 @@ static RULE_DEFS: &[RuleDef] = &[
         message: "PBKDF2 with suspiciously low iteration count",
         help: Some("PBKDF2 should use at least 600,000 iterations (NIST 2023 guidance)"),
     },
-
     // ── Hardcoded Infrastructure ─────────────────────────────────────────────
     RuleDef {
         id: "INFRA001",
@@ -524,7 +553,9 @@ static RULE_DEFS: &[RuleDef] = &[
         severity: Severity::Warning,
         pattern: r#"(?i)(?:connection_string|conn_str|db_url|database_url)\s*[=:]\s*["'][^"']{10,}["']"#,
         message: "Hardcoded database connection string",
-        help: Some("Store database connection strings in environment variables or a secrets manager"),
+        help: Some(
+            "Store database connection strings in environment variables or a secrets manager",
+        ),
     },
     RuleDef {
         id: "INFRA003",
@@ -588,9 +619,7 @@ fn default_category() -> String {
 #[serde(untagged)]
 enum CustomRulesFile {
     /// `{ "rules": [...] }` with optional metadata fields
-    WithMeta {
-        rules: Vec<CustomRuleDef>,
-    },
+    WithMeta { rules: Vec<CustomRuleDef> },
     /// Bare JSON array `[...]`
     Bare(Vec<CustomRuleDef>),
 }
@@ -705,21 +734,65 @@ fn describe_invisible(c: char) -> Option<(&'static str, &'static str, bool)> {
         '\u{200D}' => Some(("UNICODE001", "Zero Width Joiner (U+200D)", false)),
         '\u{200E}' => Some(("UNICODE002", "Left-to-Right Mark (U+200E)", false)),
         '\u{200F}' => Some(("UNICODE002", "Right-to-Left Mark (U+200F)", false)),
-        '\u{202A}' => Some(("UNICODE003", "Left-to-Right Embedding (U+202A) — Trojan Source risk", true)),
-        '\u{202B}' => Some(("UNICODE003", "Right-to-Left Embedding (U+202B) — Trojan Source risk", true)),
-        '\u{202C}' => Some(("UNICODE003", "Pop Directional Formatting (U+202C) — Trojan Source risk", true)),
-        '\u{202D}' => Some(("UNICODE003", "Left-to-Right Override (U+202D) — Trojan Source risk", true)),
-        '\u{202E}' => Some(("UNICODE003", "Right-to-Left Override (U+202E) — Trojan Source risk", true)),
-        '\u{2066}' => Some(("UNICODE003", "Left-to-Right Isolate (U+2066) — Trojan Source risk", true)),
-        '\u{2067}' => Some(("UNICODE003", "Right-to-Left Isolate (U+2067) — Trojan Source risk", true)),
-        '\u{2068}' => Some(("UNICODE003", "First Strong Isolate (U+2068) — Trojan Source risk", true)),
-        '\u{2069}' => Some(("UNICODE003", "Pop Directional Isolate (U+2069) — Trojan Source risk", true)),
+        '\u{202A}' => Some((
+            "UNICODE003",
+            "Left-to-Right Embedding (U+202A) — Trojan Source risk",
+            true,
+        )),
+        '\u{202B}' => Some((
+            "UNICODE003",
+            "Right-to-Left Embedding (U+202B) — Trojan Source risk",
+            true,
+        )),
+        '\u{202C}' => Some((
+            "UNICODE003",
+            "Pop Directional Formatting (U+202C) — Trojan Source risk",
+            true,
+        )),
+        '\u{202D}' => Some((
+            "UNICODE003",
+            "Left-to-Right Override (U+202D) — Trojan Source risk",
+            true,
+        )),
+        '\u{202E}' => Some((
+            "UNICODE003",
+            "Right-to-Left Override (U+202E) — Trojan Source risk",
+            true,
+        )),
+        '\u{2066}' => Some((
+            "UNICODE003",
+            "Left-to-Right Isolate (U+2066) — Trojan Source risk",
+            true,
+        )),
+        '\u{2067}' => Some((
+            "UNICODE003",
+            "Right-to-Left Isolate (U+2067) — Trojan Source risk",
+            true,
+        )),
+        '\u{2068}' => Some((
+            "UNICODE003",
+            "First Strong Isolate (U+2068) — Trojan Source risk",
+            true,
+        )),
+        '\u{2069}' => Some((
+            "UNICODE003",
+            "Pop Directional Isolate (U+2069) — Trojan Source risk",
+            true,
+        )),
         '\u{2060}' => Some(("UNICODE001", "Word Joiner (U+2060)", false)),
-        '\u{2061}' => Some(("UNICODE001", "Invisible Function Application (U+2061)", false)),
+        '\u{2061}' => Some((
+            "UNICODE001",
+            "Invisible Function Application (U+2061)",
+            false,
+        )),
         '\u{2062}' => Some(("UNICODE001", "Invisible Times (U+2062)", false)),
         '\u{2063}' => Some(("UNICODE001", "Invisible Separator (U+2063)", false)),
         '\u{2064}' => Some(("UNICODE001", "Invisible Plus (U+2064)", false)),
-        '\u{FEFF}' => Some(("UNICODE001", "Zero Width No-Break Space / BOM (U+FEFF)", false)),
+        '\u{FEFF}' => Some((
+            "UNICODE001",
+            "Zero Width No-Break Space / BOM (U+FEFF)",
+            false,
+        )),
         '\u{00AD}' => Some(("UNICODE001", "Soft Hyphen (U+00AD)", false)),
         '\u{034F}' => Some(("UNICODE001", "Combining Grapheme Joiner (U+034F)", false)),
         '\u{115F}' => Some(("UNICODE001", "Hangul Choseong Filler (U+115F)", false)),
@@ -773,9 +846,22 @@ pub fn scan_unicode(content: &str, path: &Path) -> Vec<Finding> {
 // ── Entropy scanner ───────────────────────────────────────────────────────────
 
 static SECRET_KEYWORDS: &[&str] = &[
-    "password", "passwd", "secret", "token", "api_key", "apikey",
-    "auth_key", "authkey", "private_key", "privatekey", "access_key",
-    "accesskey", "signing_key", "encryption_key", "client_secret", "app_secret",
+    "password",
+    "passwd",
+    "secret",
+    "token",
+    "api_key",
+    "apikey",
+    "auth_key",
+    "authkey",
+    "private_key",
+    "privatekey",
+    "access_key",
+    "accesskey",
+    "signing_key",
+    "encryption_key",
+    "client_secret",
+    "app_secret",
 ];
 
 static STRING_LITERAL_RE: Lazy<Regex> =

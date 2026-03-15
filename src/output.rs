@@ -201,7 +201,10 @@ impl Formatter {
             .iter()
             .filter(|f| f.severity == Severity::Info && f.suppressed_by.is_none())
             .count();
-        let suppressed = findings.iter().filter(|f| f.suppressed_by.is_some()).count();
+        let suppressed = findings
+            .iter()
+            .filter(|f| f.suppressed_by.is_some())
+            .count();
 
         let active_total = errors + warnings + infos;
         if active_total == 0 && suppressed == 0 {

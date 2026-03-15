@@ -43,13 +43,7 @@ fn main() {
         .rules_file
         .iter()
         .cloned()
-        .chain(
-            config
-                .rules
-                .extra_files
-                .iter()
-                .map(|s| PathBuf::from(s)),
-        )
+        .chain(config.rules.extra_files.iter().map(|s| PathBuf::from(s)))
         .collect();
 
     let mut custom_rules: Vec<rules::CompiledRule> = Vec::new();
@@ -71,7 +65,9 @@ fn main() {
     debug!(count = suppressions.len(), "loaded config suppressions");
 
     // ── Interactive / format ──────────────────────────────────────────────────
-    let interactive = cli.interactive.unwrap_or_else(|| io::stdout().is_terminal());
+    let interactive = cli
+        .interactive
+        .unwrap_or_else(|| io::stdout().is_terminal());
     let format = Format::resolve(&cli.format, interactive);
 
     // ── Scanner ───────────────────────────────────────────────────────────────
@@ -89,10 +85,22 @@ fn main() {
         eprintln!(" done ({} findings)", findings.len());
     }
 
-    let errors = findings.iter().filter(|f| f.severity == Severity::Error && f.suppressed_by.is_none()).count();
-    let warnings = findings.iter().filter(|f| f.severity == Severity::Warning && f.suppressed_by.is_none()).count();
-    let infos = findings.iter().filter(|f| f.severity == Severity::Info && f.suppressed_by.is_none()).count();
-    let suppressed = findings.iter().filter(|f| f.suppressed_by.is_some()).count();
+    let errors = findings
+        .iter()
+        .filter(|f| f.severity == Severity::Error && f.suppressed_by.is_none())
+        .count();
+    let warnings = findings
+        .iter()
+        .filter(|f| f.severity == Severity::Warning && f.suppressed_by.is_none())
+        .count();
+    let infos = findings
+        .iter()
+        .filter(|f| f.severity == Severity::Info && f.suppressed_by.is_none())
+        .count();
+    let suppressed = findings
+        .iter()
+        .filter(|f| f.suppressed_by.is_some())
+        .count();
 
     info!(errors, warnings, infos, suppressed, "scan complete");
     if errors > 0 {

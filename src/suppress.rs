@@ -117,9 +117,7 @@ fn extract_directive(line: &str, keyword: &str) -> Option<LineFilter> {
     // Rule spec runs until the next whitespace or end of line.
     // Trailing "reason:..." is stripped so users can annotate:
     //   codescan:ignore:SECRET001 reason:test-fixture
-    let spec_end = rest
-        .find(|c: char| c.is_whitespace())
-        .unwrap_or(rest.len());
+    let spec_end = rest.find(|c: char| c.is_whitespace()).unwrap_or(rest.len());
     let spec = rest[..spec_end]
         .split("reason:")
         .next()
@@ -238,8 +236,7 @@ impl CompiledSuppression {
         }
 
         // ── Rule / category match ─────────────────────────────────────────────
-        let rule_match = self.all_rules
-            || self.rule_ids.contains(&finding.rule_id.to_uppercase());
+        let rule_match = self.all_rules || self.rule_ids.contains(&finding.rule_id.to_uppercase());
         let cat_match = !self.def.categories.is_empty()
             && self
                 .def
