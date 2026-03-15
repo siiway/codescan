@@ -11,7 +11,9 @@
 
 <p align="center">
   <a href="README.zh.md">中文</a> ·
-  <a href="https://github.com/siiway/codescan">GitHub</a>
+  <a href="https://codescan.siiway.org">Docs</a> ·
+  <a href="https://github.com/siiway/codescan">GitHub</a> ·
+  <a href="https://crates.io/crates/codescan">crates.io</a>
 </p>
 
 ---
@@ -31,11 +33,25 @@
 
 ## Installation
 
+**Linux / macOS:**
+
 ```bash
-git clone https://github.com/siiway/codescan
-cd codescan
-cargo install --path .
+curl -fsSL https://codescan.siiway.org/install.sh | sh
 ```
+
+**Windows (PowerShell):**
+
+```powershell
+iwr https://codescan.siiway.org/install.ps1 | iex
+```
+
+**Via cargo (crates.io):**
+
+```bash
+cargo install codescan
+```
+
+Pre-compiled binaries for Linux, macOS, and Windows are available on [GitHub Releases](https://github.com/siiway/codescan/releases/latest). See the [installation docs](https://codescan.siiway.org/guide/installation) for full details.
 
 ## Quick Start
 

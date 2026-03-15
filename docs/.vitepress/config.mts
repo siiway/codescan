@@ -94,4 +94,6 @@ export default defineConfig({
   },
 
   head: [['link', { rel: 'icon', href: '/codescan.svg', type: 'image/svg+xml' }]],
+
+  sitemap: { hostname: 'https://codescan.siiway.org' },
 })

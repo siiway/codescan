@@ -11,7 +11,9 @@
 
 <p align="center">
   <a href="README.md">English</a> ·
-  <a href="https://github.com/siiway/codescan">GitHub</a>
+  <a href="https://codescan.siiway.org/zh/">文档</a> ·
+  <a href="https://github.com/siiway/codescan">GitHub</a> ·
+  <a href="https://crates.io/crates/codescan">crates.io</a>
 </p>
 
 ---
@@ -31,11 +33,25 @@
 
 ## 安装
 
+**Linux / macOS：**
+
 ```bash
-git clone https://github.com/siiway/codescan
-cd codescan
-cargo install --path .
+curl -fsSL https://codescan.siiway.org/install.sh | sh
 ```
+
+**Windows（PowerShell）：**
+
+```powershell
+iwr https://codescan.siiway.org/install.ps1 | iex
+```
+
+**通过 cargo（crates.io）：**
+
+```bash
+cargo install codescan
+```
+
+Linux、macOS 和 Windows 的预编译二进制文件见 [GitHub Releases](https://github.com/siiway/codescan/releases/latest)。详见[安装文档](https://codescan.siiway.org/zh/guide/installation)。
 
 ## 快速开始
 
