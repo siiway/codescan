@@ -2,7 +2,12 @@
 name = "codescan"
 version = "0.1.0"
 edition = "2024"
+license = "GPL-3.0-only"
+authors = ["SiiWay Team <contact@siiway.org"]
 description = "Fast, configurable source code security scanner"
+documentation = "https://codescan.siiway.org"
+homepage = "https://codescan.siiway.org"
+repository = "https://github.com/siiway/codescan"
 
 [[bin]]
 name = "codescan"
